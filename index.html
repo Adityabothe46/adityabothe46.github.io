@@ -17,6 +17,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>Aditya Bothe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap">
 <style>
   /* Layout: left-aligned spec-sheet column. Hairline rules and tick marks
@@ -52,25 +53,6 @@
     color-scheme: dark;
   }
 
-  /* ---------- anodizing theme ---------- */
-  /* Same structure, plating-shop palette: bath blue in place of hi-vis
-     amber, cooler panels. Every accent on the page runs through --amber
-     and --accent-rgb, so redefining those two recolors the whole site. */
-  :root[data-theme="anodizing"] {
-    --bg: #070b10;
-    --bg-2: #0b1219;
-    --panel: #101922;
-    --panel-2: #15212c;
-    --rule: rgb(180 220 255 / 0.10);
-    --rule-2: rgb(180 220 255 / 0.18);
-    --ink-4: #5d6f7d;
-    --accent-rgb: 70 182 224;
-    --amber: #46b6e0;
-    --amber-dim: #2a6e8c;
-    --steel: #9fb6c9;
-    --cool: #f0a04b;
-    --cool-rgb: 240 160 75;
-  }
 
   * { box-sizing: border-box; }
 
@@ -565,14 +547,6 @@
     background-color: rgb(20 24 28 / 0.72);
     backdrop-filter: blur(9px);
     -webkit-backdrop-filter: blur(9px);
-  }
-  :root[data-theme="anodizing"] .project,
-  :root[data-theme="anodizing"] .mini,
-  :root[data-theme="anodizing"] .edu,
-  :root[data-theme="anodizing"] .metrics,
-  :root[data-theme="anodizing"] .skill,
-  :root[data-theme="anodizing"] .spec {
-    background-color: rgb(16 25 34 / 0.72);
   }
 
   /* A soft light that follows the pointer across a card. --mx/--my are set
@@ -1848,51 +1822,6 @@
   }
 
 
-  /* ---------- theme switch ---------- */
-  .themebar {
-    position: fixed;
-    right: 14px;
-    top: 14px;
-    z-index: 70;
-    display: flex;
-    gap: 2px;
-    padding: 4px;
-    background: rgb(20 24 28 / 0.9);
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    backdrop-filter: blur(7px);
-  }
-  .themebar button {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-4);
-    background: none;
-    border: 0;
-    border-radius: 999px;
-    padding: 6px 13px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color 0.18s, background 0.18s;
-  }
-  .themebar button:hover { color: var(--ink-2); }
-  .themebar button[aria-pressed="true"] {
-    color: var(--amber);
-    background: rgb(var(--accent-rgb) / 0.13);
-  }
-  .themebar .dot {
-    display: inline-block;
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    margin-right: 7px;
-    vertical-align: 0;
-    background: currentColor;
-  }
-  @media (max-width: 1100px) {
-    .themebar { top: auto; bottom: 52px; right: 10px; padding: 3px; }
-    .themebar button { padding: 5px 10px; font-size: 10px; }
-  }
 
   /* ---------- interactive hero ---------- */
   /* The character tracks the cursor. He is not playing a clip: frames 25 to
@@ -2279,6 +2208,161 @@
     :root[data-theme="glass"] { --g-blur: blur(16px) saturate(130%); --g-radius: 16px; }
     :root[data-theme="glass"] header { padding: 22px 20px; border-radius: 20px; }
   }
+
+
+  /* ===== MIDNIGHT CHAMPAGNE: the site theme ===== */
+  :root[data-theme="glass"] {
+    --display: var(--t-head); --body: var(--t-body); --mono: var(--t-label);
+    --rule: var(--t-rule); --rule-2: var(--t-rule-2);
+    --ink: var(--t-ink); --ink-2: var(--t-ink-2); --ink-3: var(--t-ink-3); --ink-4: var(--t-ink-4);
+    --accent-rgb: var(--t-accent-rgb); --amber: var(--t-accent); --amber-dim: var(--t-accent);
+    --cool: var(--t-accent-2); --cool-rgb: var(--t-accent-2-rgb);
+    --glow: rgb(var(--t-accent-rgb) / 0.3);
+    color-scheme: var(--t-scheme);
+  }
+  :root[data-theme="glass"] body {
+    background: var(--t-bg) !important;
+    background-attachment: fixed !important;
+    color: var(--t-ink);
+  }
+  :root[data-theme="glass"] body::before { opacity: var(--t-aurora, 0.35) !important; }
+  :root[data-theme="glass"] body::after { opacity: var(--t-grain, 0.05) !important; }
+  :root[data-theme="glass"] :is(.project, .mini, .edu, .job, .skill, .spec, .metrics) {
+    background-image:
+      radial-gradient(26rem 26rem at var(--mx, 50%) var(--my, -40%), var(--t-sheen), transparent 70%),
+      var(--t-fill) !important;
+    backdrop-filter: var(--t-blur) !important; -webkit-backdrop-filter: var(--t-blur) !important;
+    border: 1px solid var(--t-edge) !important;
+    border-radius: var(--t-radius) !important;
+    box-shadow: var(--t-shadow) !important;
+  }
+  :root[data-theme="glass"] :is(.project, .mini, .edu, .job, .skill, .spec)::before {
+    background: var(--t-rim) !important; opacity: 1 !important;
+  }
+  :root[data-theme="glass"] header {
+    background: var(--t-fill) !important;
+    backdrop-filter: var(--t-blur) !important; -webkit-backdrop-filter: var(--t-blur) !important;
+    border: 1px solid var(--t-edge) !important;
+    border-radius: calc(var(--t-radius) + 8px) !important;
+    box-shadow: var(--t-shadow) !important;
+  }
+  :root[data-theme="glass"] header h1 {
+    background: var(--t-name) !important; -webkit-background-clip: text !important; background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    font-family: var(--t-head) !important; font-weight: var(--t-head-weight, 700) !important;
+    letter-spacing: var(--t-head-track, -0.02em) !important;
+  }
+  :root[data-theme="glass"] :is(h2, h3, h4) { font-family: var(--t-head) !important; }
+  :root[data-theme="glass"] .sec-head h2 {
+    background: var(--t-name) !important; -webkit-background-clip: text !important; background-clip: text !important;
+    font-size: var(--t-sec-size, 15px) !important; letter-spacing: var(--t-sec-track, 0.18em) !important;
+    text-transform: var(--t-sec-case, uppercase) !important;
+  }
+  :root[data-theme="glass"] .sec-head h2::after { background: var(--t-accent-grad) !important; }
+  :root[data-theme="glass"] .eyebrow, :root[data-theme="glass"] .tno {
+    letter-spacing: var(--t-label-track, 0.14em) !important;
+  }
+  :root[data-theme="glass"] :is(.project, .mini, .edu)::after { background: var(--t-accent-grad) !important; }
+  :root[data-theme="glass"] .btn {
+    border-radius: 999px !important; font-family: var(--t-body) !important;
+    letter-spacing: 0.04em !important; text-transform: none !important; font-size: 14px !important; font-weight: 600 !important;
+    background: var(--t-btn) !important; border: 1px solid var(--t-edge) !important; color: var(--t-ink) !important;
+  }
+  :root[data-theme="glass"] .btn-primary,
+  :root[data-theme="glass"] :is(.mini, .edu) .btn-primary {
+    background: var(--t-primary) !important; color: var(--t-primary-ink) !important;
+    border-color: transparent !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 12px 30px -14px rgb(var(--t-accent-rgb) / 0.7) !important;
+  }
+  :root[data-theme="glass"] :is(.chip, .tote, .tag, .route-btn, .more) {
+    background: var(--t-chip) !important; border: 1px solid var(--t-edge) !important; color: var(--t-ink-2) !important;
+    border-radius: 999px !important;
+  }
+  :root[data-theme="glass"] .sec-head { border-image: var(--t-accent-grad) 1 !important; }
+  :root[data-theme="glass"] header #fc, :root[data-theme="glass"] .fc-hud { display: var(--t-sim, none) !important; }
+  :root[data-theme="glass"] ::selection { background: rgb(var(--t-accent-rgb) / 0.35); }
+
+  /* palette and type */
+  :root[data-theme="glass"] {
+    --t-head: 'Instrument Serif', Georgia, serif;
+    --t-body: 'Inter', system-ui, sans-serif;
+    --t-label: 'Inter', system-ui, sans-serif;
+    --t-scheme: dark;
+    --t-head-weight: 400;
+    --t-bg: radial-gradient(70rem 42rem at 10% -10%, rgb(214 181 116 / 0.16), transparent 60%), radial-gradient(60rem 46rem at 110% 40%, rgb(70 90 140 / 0.22), transparent 62%), linear-gradient(180deg, #0a0c12 0%, #07080c 100%);
+    --t-ink: #f4efe6;
+    --t-ink-2: #cfc7b8;
+    --t-ink-3: #a49b8c;
+    --t-ink-4: #7f776a;
+    --t-rule: rgb(255 240 210 / 0.08);
+    --t-rule-2: rgb(255 240 210 / 0.14);
+    --t-accent: #d8b46a;
+    --t-accent-rgb: 216 180 106;
+    --t-accent-2: #9fb3d8;
+    --t-accent-2-rgb: 159 179 216;
+    --t-accent-grad: linear-gradient(90deg, #f1d79c, #b88a3e);
+    --t-name: linear-gradient(180deg, #fff8ea 20%, #d8b46a 120%);
+    --t-fill: linear-gradient(180deg, rgba(255,250,240,0.06), rgba(255,250,240,0.02));
+    --t-sheen: rgb(255 230 180 / 0.06);
+    --t-blur: blur(28px) saturate(130%);
+    --t-edge: rgb(255 240 210 / 0.10);
+    --t-rim: linear-gradient(140deg, rgba(255,235,190,0.40), rgba(255,235,190,0.05) 30%, transparent 60%, rgba(216,180,106,0.25));
+    --t-radius: 22px;
+    --t-shadow: inset 0 1px 0 rgb(255 240 210 / 0.10), 0 40px 80px -40px rgb(0 0 0 / 0.9);
+    --t-btn: rgb(255 250 240 / 0.04);
+    --t-primary: linear-gradient(180deg, #f0d9a3, #c79d52);
+    --t-primary-ink: #1d1407;
+    --t-chip: rgb(255 250 240 / 0.03);
+    --t-aurora: 0.2;
+    --t-grain: 0.06;
+    --t-sec-case: none;
+    --t-sec-size: 30px;
+    --t-sec-track: 0;
+    --t-head-track: -0.01em;
+  }
+
+  /* Polish: the serif is for display sizes only; small titles read better in Inter. */
+  :root[data-theme="glass"] :is(h3, h4) {
+    font-family: 'Inter', system-ui, sans-serif !important;
+    font-weight: 600; letter-spacing: -0.01em;
+  }
+  :root[data-theme="glass"] .project > h3,
+  :root[data-theme="glass"] .project h3:first-of-type {
+    font-family: 'Instrument Serif', Georgia, serif !important;
+    font-weight: 400; font-size: clamp(28px, 3.2vw, 36px); letter-spacing: -0.005em; line-height: 1.1;
+  }
+  :root[data-theme="glass"] header h1 { font-size: clamp(64px, 9vw, 112px); line-height: 0.95; }
+  :root[data-theme="glass"] .role {
+    font-family: 'Inter', system-ui, sans-serif !important;
+    font-weight: 500; font-size: 16px; letter-spacing: 0.01em; color: var(--t-accent);
+  }
+  :root[data-theme="glass"] .eyebrow { color: var(--t-ink-3); }
+  /* Section numbers: an italic serif figure beside the title, not a box on the rule. */
+  :root[data-theme="glass"] .sec-head { align-items: baseline; gap: 14px; padding-top: 26px; }
+  :root[data-theme="glass"] .sec-no {
+    position: static; order: -1; background: none; padding: 0;
+    font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+    font-size: 22px; letter-spacing: 0; color: var(--t-accent);
+  }
+  :root[data-theme="glass"] .sec-head::before, :root[data-theme="glass"] .sec-head::after { display: none; }
+  :root[data-theme="glass"] .sec-head .note { font-family: 'Inter', system-ui, sans-serif; font-style: normal; color: var(--t-ink-4); }
+  :root[data-theme="glass"] .metric b.num span { font-size: inherit; font-family: inherit; color: inherit; }
+  :root[data-theme="glass"] .metric b.num {
+    font-size: clamp(40px, 4.4vw, 54px); line-height: 1; font-weight: 400; color: #f6ead0;
+    letter-spacing: -0.01em;
+  }
+  /* One solid gold action per screen: card buttons are gold-outlined. */
+  :root[data-theme="glass"] :is(.mini, .edu) .btn-primary {
+    background: rgb(216 180 106 / 0.06) !important;
+    border: 1px solid rgb(216 180 106 / 0.4) !important;
+    color: #ecd19a !important;
+    box-shadow: none !important;
+  }
+  :root[data-theme="glass"] :is(.mini, .edu) .btn-primary:hover {
+    background: rgb(216 180 106 / 0.12) !important; border-color: rgb(216 180 106 / 0.75) !important; color: #f8e3b4 !important;
+  }
+  /* Headline numbers in the serif, for an editorial feel. */
+  :root[data-theme="glass"] :is(.metric .v, .num-big, .g-delta) { font-family: 'Instrument Serif', Georgia, serif !important; font-weight: 400 !important; }
 </style>
 </head>
 <body>
@@ -2294,11 +2378,6 @@
   <div class="wbar" id="welcome-bar"></div>
 </div>
 
-<div class="themebar" id="themebar" role="group" aria-label="Site theme">
-  <button type="button" data-theme-btn="glass" aria-pressed="true"><span class="dot"></span>Glass</button>
-  <button type="button" data-theme-btn="warehouse" aria-pressed="false"><span class="dot"></span>Warehouse</button>
-  <button type="button" data-theme-btn="anodizing" aria-pressed="false"><span class="dot"></span>Anodizing</button>
-</div>
 
 <div id="progress-track" aria-hidden="true"></div>
 <div id="progress"></div>
@@ -2416,7 +2495,7 @@
     </div>
 
     <p class="convey-note">
-      Warehouse and industrial engineering in amber, data and reporting
+      Warehouse and industrial engineering in gold, data and reporting
       in blue, the things I build with in grey.
     </p>
   </section>
