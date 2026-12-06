@@ -2067,120 +2067,217 @@
 
 
   /* ---------- liquid glass theme (default) ---------- */
-  /* The warehouse palette under frosted glass: a slow, colourful light field
-     sits behind the page, and every panel is a translucent sheet with a
-     bright rim and a soft sheen, so the colour bends through it. Browsers
-     cannot lens the backdrop the way native glass does, so this is the
-     frosted-and-glossy version that works everywhere backdrop-filter does. */
+  /* Quiet luxury rather than shine: a near-black stage lit by two soft
+     lights, champagne gold in place of hi-vis amber, and panels that read as
+     thick glass because of their edges, not their fill. Glass is kept to the
+     big surfaces; chips and labels stay flat so the page does not glitter. */
   :root[data-theme="glass"] {
-    --glass-bg: rgb(255 255 255 / 0.07);
-    --glass-edge: rgb(255 255 255 / 0.22);
-    --glass-hi: rgb(255 255 255 / 0.45);
-    --glass-blur: blur(22px) saturate(185%) brightness(1.08);
-    --rule: rgb(255 255 255 / 0.14);
-    --rule-2: rgb(255 255 255 / 0.22);
-    --ink-3: #a3adb6;
-    --ink-4: #8c97a1;
+    --bg: #07080b;
+    --bg-2: #0b0d11;
+    --panel: #0f1217;
+    --panel-2: #13171d;
+    --rule: rgb(255 255 255 / 0.07);
+    --rule-2: rgb(255 255 255 / 0.13);
+    --ink: #f1f2f4;
+    --ink-2: #bcc3cb;
+    --ink-3: #959ea8;
+    --ink-4: #747d87;
+    --accent-rgb: 214 181 116;
+    --amber: #d6b574;
+    --amber-dim: #8f774a;
+    --cool: #9db8d6;
+    --cool-rgb: 157 184 214;
+    --glow: rgb(214 181 116 / 0.22);
+    --g-fill-top: rgb(255 255 255 / 0.055);
+    --g-fill-bot: rgb(255 255 255 / 0.018);
+    --g-edge: rgb(255 255 255 / 0.085);
+    --g-blur: blur(26px) saturate(135%);
+    --g-radius: 18px;
+    --g-ease: cubic-bezier(.2,.7,.2,1);
   }
+  :root[data-theme="glass"] ::selection { background: rgb(214 181 116 / 0.35); color: #fff; }
 
+  /* The stage: two low, wide lights and a vignette. Nothing saturated. */
   :root[data-theme="glass"] body {
-    background-color: #05070c;
+    background-color: var(--bg);
     background-image:
-      radial-gradient(38rem 30rem at 12% 8%, rgb(255 170 60 / 0.38), transparent 62%),
-      radial-gradient(42rem 34rem at 88% 18%, rgb(70 140 255 / 0.40), transparent 64%),
-      radial-gradient(40rem 32rem at 70% 78%, rgb(170 90 255 / 0.34), transparent 64%),
-      radial-gradient(36rem 30rem at 18% 85%, rgb(40 210 190 / 0.30), transparent 62%);
+      radial-gradient(70rem 42rem at 12% -12%, rgb(214 181 116 / 0.10), transparent 60%),
+      radial-gradient(64rem 46rem at 108% 38%, rgb(120 150 190 / 0.10), transparent 62%),
+      radial-gradient(60rem 40rem at 40% 118%, rgb(150 130 200 / 0.07), transparent 60%),
+      radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.55) 100%);
     background-size: auto;
     background-attachment: fixed;
   }
   :root[data-theme="glass"] body::before {
-    content: ""; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(22vmax 22vmax at 30% 40%, rgb(255 120 90 / 0.30), transparent 70%),
-      radial-gradient(26vmax 26vmax at 70% 60%, rgb(80 170 255 / 0.30), transparent 70%);
-    filter: blur(30px);
-    animation: glassDrift 26s ease-in-out infinite alternate;
+    opacity: 0.45;
+    animation-duration: 60s;
   }
-  @keyframes glassDrift {
-    from { transform: translate3d(-4vmax, -2vmax, 0) rotate(0deg); }
-    to   { transform: translate3d(5vmax, 4vmax, 0) rotate(25deg); }
+  /* Film grain: kills gradient banding and gives the surfaces a material feel. */
+  :root[data-theme="glass"] body::after {
+    content: "";
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 
-  :root[data-theme="glass"] :is(.project, .mini, .edu, .metrics, .skill, .spec,
-                                  .job, .gauge, .tank, .story, .lane, .node) {
-    background-color: var(--glass-bg);
+  /* The glass: a faint vertical fill, a hairline edge, a lit top rim and a
+     long soft shadow. The pointer light already set in JS stays, dimmer. */
+  :root[data-theme="glass"] :is(.project, .mini, .edu, .job, .skill, .spec, .metrics) {
+    position: relative;
+    background-color: transparent;
     background-image:
-      linear-gradient(135deg, rgb(255 255 255 / 0.18) 0%, rgb(255 255 255 / 0.04) 38%, transparent 60%),
-      radial-gradient(18rem 18rem at var(--mx, 50%) var(--my, -30%), rgb(255 255 255 / 0.14), transparent 70%);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-edge);
-    border-radius: 22px;
+      radial-gradient(22rem 22rem at var(--mx, 50%) var(--my, -40%), rgb(255 255 255 / 0.06), transparent 70%),
+      linear-gradient(180deg, var(--g-fill-top), var(--g-fill-bot));
+    backdrop-filter: var(--g-blur);
+    -webkit-backdrop-filter: var(--g-blur);
+    border: 1px solid var(--g-edge);
+    border-radius: var(--g-radius);
     box-shadow:
-      inset 0 1px 0 var(--glass-hi),
-      inset 0 -1px 0 rgb(255 255 255 / 0.06),
-      inset 1px 0 0 rgb(255 255 255 / 0.10),
-      0 18px 50px -12px rgb(0 0 0 / 0.55),
-      0 2px 6px rgb(0 0 0 / 0.25);
-    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+      inset 0 1px 0 rgb(255 255 255 / 0.09),
+      inset 0 0 0 1px rgb(255 255 255 / 0.015),
+      0 1px 2px rgb(0 0 0 / 0.35),
+      0 30px 60px -34px rgb(0 0 0 / 0.85);
+    transition: transform .5s var(--g-ease), box-shadow .5s var(--g-ease), border-color .5s var(--g-ease);
+  }
+  /* Light catching the edge: a gradient hairline that is bright at the top
+     left and fades out, drawn with a mask so it follows the rounded corner. */
+  :root[data-theme="glass"] :is(.project, .mini, .edu, .job, .skill, .spec)::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg,
+      rgb(255 255 255 / 0.30), rgb(255 255 255 / 0.06) 28%,
+      transparent 55%, rgb(214 181 116 / 0.14) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.8;
+    transition: opacity .5s var(--g-ease);
   }
   :root[data-theme="glass"] :is(.project, .mini, .edu, .job):hover {
-    transform: translateY(-3px) scale(1.006);
+    transform: translateY(-2px);
+    border-color: rgb(255 255 255 / 0.12);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.6),
-      inset 0 -1px 0 rgb(255 255 255 / 0.08),
-      0 28px 70px -14px rgb(0 0 0 / 0.6);
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 1px 2px rgb(0 0 0 / 0.35),
+      0 40px 80px -36px rgb(0 0 0 / 0.9),
+      0 0 0 1px rgb(214 181 116 / 0.06);
+  }
+  :root[data-theme="glass"] :is(.project, .mini, .edu, .job):hover::before { opacity: 1; }
+  /* The accent rule along the top, held inside the rounded corners. */
+  :root[data-theme="glass"] :is(.project, .mini, .edu)::after {
+    inset: -1px 28px auto 28px;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(214 181 116 / 0.9), transparent);
+  }
+  :root[data-theme="glass"] .mini-lead {
+    background-image:
+      radial-gradient(22rem 22rem at var(--mx, 50%) var(--my, -40%), rgb(214 181 116 / 0.08), transparent 70%),
+      linear-gradient(160deg, rgb(214 181 116 / 0.06), transparent 55%),
+      linear-gradient(180deg, var(--g-fill-top), var(--g-fill-bot));
   }
 
-  :root[data-theme="glass"] :is(.btn, .chip, .tote, .tag, .route-btn, .more) {
-    background: rgb(255 255 255 / 0.10);
-    backdrop-filter: blur(14px) saturate(180%);
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
-    border: 1px solid rgb(255 255 255 / 0.24);
-    border-radius: 999px;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 6px 18px -8px rgb(0 0 0 / 0.5);
-    color: var(--ink);
-  }
-  :root[data-theme="glass"] :is(.btn, .route-btn):hover { background: rgb(255 255 255 / 0.18); }
-
+  /* Hero sheet: the largest pane, a little thicker. */
   :root[data-theme="glass"] header {
-    background: rgb(255 255 255 / 0.06);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-edge);
-    border-radius: 28px;
-    padding: 28px 30px;
-    box-shadow: inset 0 1px 0 var(--glass-hi), 0 24px 60px -16px rgb(0 0 0 / 0.55);
+    position: relative;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015));
+    backdrop-filter: blur(30px) saturate(135%);
+    -webkit-backdrop-filter: blur(30px) saturate(135%);
+    border: 1px solid var(--g-edge);
+    border-radius: 26px;
+    padding: 34px 36px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 40px 90px -40px rgb(0 0 0 / 0.9);
+  }
+  :root[data-theme="glass"] header h1 {
+    background: linear-gradient(180deg, #ffffff 30%, #c6ccd4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
-  :root[data-theme="glass"] .sec-head {
-    border-top: none;
-    background: rgb(255 255 255 / 0.05);
+  /* Buttons: quiet pills; the one primary action is a solid gold. */
+  :root[data-theme="glass"] .btn {
+    border-radius: 999px;
+    padding: 11px 20px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    background: rgb(255 255 255 / 0.035);
+    border: 1px solid rgb(255 255 255 / 0.13);
+    color: var(--ink);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgb(255 255 255 / 0.12);
-    border-radius: 14px;
-    padding: 10px 16px;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+    transition: background .3s var(--g-ease), border-color .3s var(--g-ease), color .3s var(--g-ease);
   }
+  :root[data-theme="glass"] .btn:hover {
+    background: rgb(255 255 255 / 0.07);
+    border-color: rgb(214 181 116 / 0.55);
+    color: #fff;
+  }
+  :root[data-theme="glass"] .btn::after {
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.10), transparent);
+  }
+  :root[data-theme="glass"] .btn-primary {
+    background: linear-gradient(180deg, #e7cd96 0%, #c9a35c 100%);
+    border-color: transparent;
+    color: #1b1407;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 10px 28px -14px rgb(214 181 116 / 0.65);
+  }
+  :root[data-theme="glass"] .btn-primary:hover {
+    background: linear-gradient(180deg, #f0d9a8 0%, #d1ad68 100%);
+    border-color: transparent;
+    color: #1b1407;
+  }
+
+  /* One solid gold action per screen: card links become gold-text pills. */
+  :root[data-theme="glass"] :is(.mini, .edu) .btn-primary {
+    background: rgb(214 181 116 / 0.06);
+    border: 1px solid rgb(214 181 116 / 0.35);
+    color: #e3c88f;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+  :root[data-theme="glass"] :is(.mini, .edu) .btn-primary:hover {
+    background: rgb(214 181 116 / 0.12);
+    border-color: rgb(214 181 116 / 0.7);
+    color: #f3dcaa;
+  }
+  /* The floor sim behind the name stays, but as a texture, not a feature. */
+  :root[data-theme="glass"] header #fc { opacity: 0.38; }
+
+  /* Chips and skill tags stay flat: hairline, no glass, no glow. */
+  :root[data-theme="glass"] :is(.chip, .tote, .tag, .route-btn, .more) {
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid rgb(255 255 255 / 0.09);
+    box-shadow: none;
+  }
+
+  /* Section heads: a fading hairline instead of a hard rule. */
+  :root[data-theme="glass"] .sec-head {
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(90deg, rgb(255 255 255 / 0.20), rgb(214 181 116 / 0.18) 30%, transparent 80%) 1;
+  }
+  :root[data-theme="glass"] .sec-head::before,
+  :root[data-theme="glass"] .sec-head::after { display: none; }
 
   :root[data-theme="glass"] .themebar {
-    background: rgb(255 255 255 / 0.10);
-    border-color: rgb(255 255 255 / 0.25);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+    background: rgb(12 14 18 / 0.55);
+    border-color: rgb(255 255 255 / 0.10);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 12px 30px -16px rgb(0 0 0 / 0.8);
   }
-
-  :root[data-theme="glass"] .aura { opacity: .55; }
 
   @media (prefers-reduced-motion: reduce) {
     :root[data-theme="glass"] body::before { animation: none; }
   }
-  /* Phones get a lighter blur: big backdrop blurs are costly on small GPUs. */
+  /* Phones: lighter blur, smaller radius, same look. */
   @media (max-width: 700px) {
-    :root[data-theme="glass"] { --glass-blur: blur(14px) saturate(170%); }
-    :root[data-theme="glass"] header { padding: 20px 18px; border-radius: 22px; }
+    :root[data-theme="glass"] { --g-blur: blur(16px) saturate(130%); --g-radius: 16px; }
+    :root[data-theme="glass"] header { padding: 22px 20px; border-radius: 20px; }
   }
 </style>
 </head>
@@ -3888,7 +3985,7 @@
           });
         }
         if (typeof window.__setHeroMode === "function") window.__setHeroMode(name);
-        if (save) { try { localStorage.setItem("portfolioTheme", name); } catch (e) {} }
+        if (save) { try { localStorage.removeItem("portfolioTheme"); } catch (e) {} }
       }
 
       btns.forEach(function (b) {
@@ -3911,8 +4008,8 @@
 
       var saved = null;
       try { saved = localStorage.getItem("portfolioTheme"); } catch (e) {}
-      // Liquid glass is the default; a visitor's last pick still wins.
-      setTheme(saved === "anodizing" || saved === "warehouse" ? saved : "glass", false);
+      // Every visit opens in liquid glass; the switch changes it for this visit only.
+      setTheme("glass", false);
     })();
 </script>
 
